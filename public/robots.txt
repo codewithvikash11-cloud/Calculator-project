@@ -1,14 +1,21 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
+
+# Sitemap
+Sitemap: https://megacalculator.vercel.app/sitemap.xml
+
+# Popular calculator pages
+Allow: /age-calculator
+Allow: /bmi-calculator
+Allow: /percentage-calculator
+Allow: /interest-calculator
+Allow: /emi-calculator
+Allow: /calculators
+Allow: /contact
+
+# Block admin or sensitive areas (if any in future)
+Disallow: /admin/
+Disallow: /api/
+
+# Crawl delay (optional)
+Crawl-delay: 1
