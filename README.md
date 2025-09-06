@@ -90,4 +90,4 @@ For support, email support@megacalculator.com or visit our contact page.
 
 ---
 
-**Developed by W3 Software Solutions**
+**Developed by W3 Software Solutions**# Mega-Calculator
