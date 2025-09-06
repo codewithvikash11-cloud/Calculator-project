@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://megacalculator.vercel.app/sitemap.xml
+Sitemap: https://megacalculator.com/sitemap.xml
 
 # Popular calculator pages
 Allow: /age-calculator
@@ -10,6 +10,11 @@ Allow: /bmi-calculator
 Allow: /percentage-calculator
 Allow: /interest-calculator
 Allow: /emi-calculator
+Allow: /gst-calculator
+Allow: /cgpa-calculator
+Allow: /date-calculator
+Allow: /unit-converter
+Allow: /typing-test
 Allow: /calculators
 Allow: /contact
 

@@ -54,10 +54,19 @@ const BMICalculator = () => {
   };
 
   const calculateBMI = () => {
-    if (!weight || !height) return;
+    if (!weight || !height) {
+      alert("Please enter both weight and height");
+      return;
+    }
 
     let weightKg = parseFloat(weight);
     let heightM = parseFloat(height);
+
+    // Validate inputs
+    if (isNaN(weightKg) || isNaN(heightM) || weightKg <= 0 || heightM <= 0) {
+      alert("Please enter valid positive numbers for weight and height");
+      return;
+    }
 
     if (unit === "imperial") {
       // Convert pounds to kg and inches to meters
@@ -70,7 +79,20 @@ const BMICalculator = () => {
       }
     }
 
+    // Additional validation after conversion
+    if (heightM <= 0 || weightKg <= 0) {
+      alert("Invalid input values. Please check your entries.");
+      return;
+    }
+
     const bmi = weightKg / (heightM * heightM);
+    
+    // Check for reasonable BMI range
+    if (bmi < 10 || bmi > 100) {
+      alert("The calculated BMI seems unusual. Please verify your input values.");
+      return;
+    }
+
     const result = getBMICategory(bmi);
     setResult(result);
   };

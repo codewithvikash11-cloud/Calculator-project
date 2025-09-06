@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { useSEO } from "@/hooks/useSEO";
 
 interface AgeResult {
   years: number;
@@ -20,11 +21,41 @@ const AgeCalculator = () => {
   const [birthDate, setBirthDate] = useState("");
   const [result, setResult] = useState<AgeResult | null>(null);
 
+  useSEO({
+    title: "Online Age Calculator - Calculate Your Exact Age from DOB | MegaCalculator",
+    description: "Free online Age Calculator to calculate age in years, months, and days from date of birth. Accurate age calculation with detailed breakdown.",
+    keywords: "age calculator, date of birth calculator, age in years months days, birthday calculator, age finder"
+  });
+
   const calculateAge = () => {
-    if (!birthDate) return;
+    if (!birthDate) {
+      alert("Please select your date of birth");
+      return;
+    }
 
     const birth = new Date(birthDate);
     const today = new Date();
+    
+    // Validate birth date
+    if (isNaN(birth.getTime())) {
+      alert("Please enter a valid date");
+      return;
+    }
+    
+    if (birth > today) {
+      alert("Birth date cannot be in the future");
+      return;
+    }
+    
+    // Check if birth date is too far in the past (more than 150 years)
+    const maxAge = 150;
+    const maxBirthDate = new Date();
+    maxBirthDate.setFullYear(maxBirthDate.getFullYear() - maxAge);
+    
+    if (birth < maxBirthDate) {
+      alert("Birth date seems too far in the past. Please verify your input.");
+      return;
+    }
     
     let years = today.getFullYear() - birth.getFullYear();
     let months = today.getMonth() - birth.getMonth();

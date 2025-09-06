@@ -28,18 +28,45 @@ const EMICalculator = () => {
   const [result, setResult] = useState<EMIResult | null>(null);
 
   const calculateEMI = () => {
-    if (!loanAmount || !interestRate || !loanTenure) return;
+    if (!loanAmount || !interestRate || !loanTenure) {
+      alert("Please fill in all required fields");
+      return;
+    }
 
     const P = parseFloat(loanAmount);
-    const r = parseFloat(interestRate) / 12 / 100; // Monthly interest rate
+    const r = parseFloat(interestRate);
     let n = parseFloat(loanTenure);
+    
+    // Validate inputs
+    if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r < 0 || n <= 0) {
+      alert("Please enter valid positive numbers for all fields");
+      return;
+    }
+
+    // Check for reasonable ranges
+    if (P > 100000000) { // 10 crores
+      alert("Loan amount seems too high. Please verify your input.");
+      return;
+    }
+    
+    if (r > 50) { // 50% interest rate
+      alert("Interest rate seems too high. Please verify your input.");
+      return;
+    }
+    
+    if (n > 600) { // 50 years in months
+      alert("Loan tenure seems too long. Please verify your input.");
+      return;
+    }
+
+    const monthlyRate = r / 12 / 100; // Monthly interest rate
     
     if (tenureType === "years") {
       n = n * 12; // Convert years to months
     }
 
     // EMI Formula: EMI = [P x R x (1+R)^N]/[(1+R)^N-1]
-    const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const emi = (P * monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
     const totalAmount = emi * n;
     const totalInterest = totalAmount - P;
 
@@ -54,7 +81,7 @@ const EMICalculator = () => {
       let yearlyInterest = 0;
 
       for (let month = 1; month <= monthsInYear && remainingBalance > 0; month++) {
-        const monthlyInterest = remainingBalance * r;
+        const monthlyInterest = remainingBalance * monthlyRate;
         const monthlyPrincipal = emi - monthlyInterest;
         
         yearlyInterest += monthlyInterest;

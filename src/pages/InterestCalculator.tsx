@@ -36,11 +36,36 @@ const InterestCalculator = () => {
   };
 
   const calculateInterest = () => {
-    if (!principal || !rate || !time) return;
+    if (!principal || !rate || !time) {
+      alert("Please fill in all required fields");
+      return;
+    }
 
     const P = parseFloat(principal);
-    const R = parseFloat(rate) / 100;
+    const R = parseFloat(rate);
     let T = parseFloat(time);
+
+    // Validate inputs
+    if (isNaN(P) || isNaN(R) || isNaN(T) || P <= 0 || R < 0 || T <= 0) {
+      alert("Please enter valid positive numbers for all fields");
+      return;
+    }
+
+    // Check for reasonable ranges
+    if (P > 1000000000) { // 100 crores
+      alert("Principal amount seems too high. Please verify your input.");
+      return;
+    }
+    
+    if (R > 100) { // 100% interest rate
+      alert("Interest rate seems too high. Please verify your input.");
+      return;
+    }
+    
+    if (T > 100) { // 100 years
+      alert("Time period seems too long. Please verify your input.");
+      return;
+    }
 
     // Convert time to years if needed
     if (timeUnit === "months") {
@@ -49,12 +74,14 @@ const InterestCalculator = () => {
       T = T / 365;
     }
 
+    const rateDecimal = R / 100;
+
     // Simple Interest: SI = P × R × T
-    const simpleInterest = P * R * T;
+    const simpleInterest = P * rateDecimal * T;
 
     // Compound Interest: CI = P(1 + R/n)^(nt) - P
     const n = getCompoundingPerYear(compoundFrequency);
-    const compoundAmount = P * Math.pow((1 + R / n), n * T);
+    const compoundAmount = P * Math.pow((1 + rateDecimal / n), n * T);
     const compoundInterest = compoundAmount - P;
 
     setResult({

@@ -10,6 +10,11 @@ import BMICalculator from "./pages/BMICalculator";
 import PercentageCalculator from "./pages/PercentageCalculator";
 import InterestCalculator from "./pages/InterestCalculator";
 import EMICalculator from "./pages/EMICalculator";
+import GSTCalculator from "./pages/GSTCalculator";
+import CGPACalculator from "./pages/CGPACalculator";
+import DateCalculator from "./pages/DateCalculator";
+import UnitConverter from "./pages/UnitConverter";
+import TypingSpeedTest from "./pages/TypingSpeedTest";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 
@@ -29,6 +34,11 @@ const App = () => (
           <Route path="/percentage-calculator" element={<PercentageCalculator />} />
           <Route path="/interest-calculator" element={<InterestCalculator />} />
           <Route path="/emi-calculator" element={<EMICalculator />} />
+          <Route path="/gst-calculator" element={<GSTCalculator />} />
+          <Route path="/cgpa-calculator" element={<CGPACalculator />} />
+          <Route path="/date-calculator" element={<DateCalculator />} />
+          <Route path="/unit-converter" element={<UnitConverter />} />
+          <Route path="/typing-test" element={<TypingSpeedTest />} />
           <Route path="/contact" element={<ContactPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

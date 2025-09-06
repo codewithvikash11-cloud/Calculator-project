@@ -25,21 +25,55 @@ const PercentageCalculator = () => {
   const [changeResult, setChangeResult] = useState<number | null>(null);
 
   const calculateBasicPercentage = () => {
-    if (!basicValue || !basicTotal) return;
-    const result = (parseFloat(basicValue) / parseFloat(basicTotal)) * 100;
+    if (!basicValue || !basicTotal) {
+      alert("Please enter both values");
+      return;
+    }
+    
+    const value = parseFloat(basicValue);
+    const total = parseFloat(basicTotal);
+    
+    if (isNaN(value) || isNaN(total) || total <= 0) {
+      alert("Please enter valid numbers. Total must be greater than 0.");
+      return;
+    }
+    
+    const result = (value / total) * 100;
     setBasicResult(result);
   };
 
   const calculatePercentageOfNumber = () => {
-    if (!percentValue || !numberValue) return;
-    const result = (parseFloat(percentValue) / 100) * parseFloat(numberValue);
+    if (!percentValue || !numberValue) {
+      alert("Please enter both values");
+      return;
+    }
+    
+    const percent = parseFloat(percentValue);
+    const number = parseFloat(numberValue);
+    
+    if (isNaN(percent) || isNaN(number)) {
+      alert("Please enter valid numbers");
+      return;
+    }
+    
+    const result = (percent / 100) * number;
     setPercentResult(result);
   };
 
   const calculatePercentageChange = () => {
-    if (!oldValue || !newValue) return;
+    if (!oldValue || !newValue) {
+      alert("Please enter both values");
+      return;
+    }
+    
     const old = parseFloat(oldValue);
     const newVal = parseFloat(newValue);
+    
+    if (isNaN(old) || isNaN(newVal) || old === 0) {
+      alert("Please enter valid numbers. Old value cannot be zero.");
+      return;
+    }
+    
     const result = ((newVal - old) / old) * 100;
     setChangeResult(result);
   };
